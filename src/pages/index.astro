@@ -1,0 +1,293 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProductImage from "@/components/ProductImage.astro";
+import CastorCard from "@/components/CastorCard.astro";
+import ContactBand from "@/components/ContactBand.astro";
+import { CASTORS, castorHref } from "@/data/castors";
+import { BINS, binHref } from "@/data/bins";
+import { BUSINESS, SITE_TITLE, SITE_URL, TEL_HREF } from "@/consts";
+import swivelBrake from "@/assets/castors/swivel-castor-brake.jpg";
+
+const sizeGuide = [
+  { bin: "400 and 500 litre", castor: "160mm", note: "" },
+  { bin: "660 litre", castor: "160mm", note: "" },
+  { bin: "770 litre", castor: "160mm", note: "" },
+  { bin: "820 litre", castor: "160mm or 200mm", note: "Check the wheel on your bin: both sizes are used at 820 litres." },
+  { bin: "1100 litre", castor: "200mm", note: "" },
+  { bin: "1280 litre", castor: "200mm", note: "" },
+];
+
+const compare = [
+  ["Wheel diameter", "160 mm", "200 mm"],
+  ["Suits bins of", "400–820 litres", "820–1280 litres"],
+  ["Load per castor", "195 kg", "205 kg"],
+  ["Tread width", "40 mm", "49 mm"],
+  ["Top plate", "135 × 110 mm", "135 × 110 mm"],
+  ["Wheel", "Rubber tyre, steel centre", "Rubber tyre, steel centre"],
+  ["Bearing", "Roller", "Roller"],
+  ["Versions", "Braked or non-brake", "Braked, non-brake or towing"],
+];
+
+const steps = [
+  { icon: "lucide:ruler", title: "Check your castor", text: "Note the wheel size and whether it has a brake. Our top plates are 135 × 110 mm." },
+  { icon: "lucide:phone", title: "Call or email us", text: "Tell us the part code and how many you need. We'll confirm the price and availability." },
+  { icon: "lucide:truck", title: "We'll sort the rest", text: "We'll arrange collection from Lugton, Ayrshire, or delivery to you." },
+];
+
+const faqs = [
+  {
+    q: "Which size castor does my bin need?",
+    a: "Four-wheeled bins from 400 to 820 litres, including 660 and 770 litre bins, normally use 160mm castors. Larger bins from 820 to 1280 litres, including 1100 litre trade waste bins, use 200mm castors. At 820 litres both sizes are used, so check the wheel on your bin or call us.",
+  },
+  {
+    q: "Will your castors fit my bin?",
+    a: "Our castors have a 135 × 110 mm swivel top plate. Measure the plate on one of your existing castors: if it matches, ours will bolt on in its place. If it's a different size, call us with your bin make and we'll help you find the right part.",
+  },
+  {
+    q: "How many braked castors should a bin have?",
+    a: "Most four-wheeled bins have brakes on two of their four castors, so the bin can be held still while it's filled or emptied. Replace like for like: a braked castor where there was a brake, a non-brake castor elsewhere.",
+  },
+  {
+    q: "How much weight can each castor take?",
+    a: "Each 160mm castor is rated to 195 kg and each 200mm castor to 205 kg, so a full set of four comfortably carries a loaded bin.",
+  },
+  {
+    q: "Do you have castors for two-wheeled wheelie bins?",
+    a: "Two-wheeled bins use fixed wheels on an axle rather than castors. Our sister site Skip Bits stocks wheelie bin wheels, nose wheels and axles.",
+  },
+  {
+    q: "What are towing castors for?",
+    a: "Towing castors are for four-wheeled bins that are moved in tow rather than pushed by hand. Call us with your bin make and size and we'll confirm the right castor before you order.",
+  },
+];
+
+const itemList = {
+  "@type": "ItemList",
+  "@id": `${SITE_URL}/#castors`,
+  name: "Wheelie bin castors",
+  itemListElement: CASTORS.map((castor, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: castor.name,
+    url: new URL(castorHref(castor), SITE_URL).href,
+  })),
+};
+
+const faqPage = {
+  "@type": "FAQPage",
+  "@id": `${SITE_URL}/#faq`,
+  mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
+};
+---
+
+<BaseLayout title={SITE_TITLE} schema={[itemList, faqPage]}>
+  <section class="overflow-x-clip border-b border-stone-200 bg-linear-to-br from-sun-100 via-white to-white">
+    <div class="wrap grid items-center gap-12 py-14 lg:grid-cols-[1.15fr_1fr] lg:py-20">
+      <div>
+        <p class="eyebrow text-brand-600">Replacement castors · UK supply</p>
+        <h1 class="display mt-4 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+          Castors for four-wheeled <span class="highlight">wheelie bins</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg">
+          160mm and 200mm swivel castors for bins from 400 to 1280 litres, braked and non-brake, plus towing castors. Rubber
+          tyres on steel centres, ready to bolt on.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#castors" class="btn btn-primary">
+            See the castors
+            <Icon name="lucide:arrow-down" class="size-5" />
+          </a>
+          <a href={TEL_HREF} class="btn btn-outline">
+            <Icon name="lucide:phone" class="size-5" />
+            {BUSINESS.telephoneDisplay}
+          </a>
+        </div>
+        <ul class="mt-9 grid max-w-xl grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+          {
+            [
+              ["160 & 200mm", "wheel sizes"],
+              ["Up to 205 kg", "per castor"],
+              ["135 × 110 mm", "top plate"],
+              ["Braked", "or non-brake"],
+            ].map(([big, small]) => (
+              <li class="rounded-xl border border-stone-200 bg-white px-3 py-3">
+                <span class="block font-bold text-ink">{big}</span>
+                <span class="text-stone-500">{small}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md">
+        <div class="absolute -inset-3 rotate-2 rounded-3xl bg-sun-400" aria-hidden="true"></div>
+        <div class="relative overflow-hidden rounded-2xl bg-white shadow-xl shadow-stone-900/10">
+          <ProductImage
+            image={swivelBrake}
+            alt="Braked swivel castor with a black rubber tyre and steel centre"
+            sizes="(min-width: 1024px) 448px, 90vw"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-stone-200 bg-white">
+    <ul class="wrap grid gap-4 py-6 text-sm sm:grid-cols-3">
+      <li class="flex items-center gap-3"><Icon name="lucide:ruler" class="size-5 text-brand-600" /> 160mm and 200mm sizes for bins up to 1280 litres</li>
+      <li class="flex items-center gap-3"><Icon name="lucide:tag" class="size-5 text-brand-600" /> Part code on every castor for easy ordering</li>
+      <li class="flex items-center gap-3"><Icon name="lucide:wrench" class="size-5 text-brand-600" /> From the skip and bin builders at {BUSINESS.parent.name}</li>
+    </ul>
+  </section>
+
+  <section id="castors" class="wrap scroll-mt-20 pt-16" aria-labelledby="castors-heading">
+    <p class="eyebrow text-brand-600">The range</p>
+    <h2 id="castors-heading" class="display mt-3 text-3xl sm:text-4xl">Choose your castor</h2>
+    <p class="mt-3 max-w-2xl text-lg">Six castors cover almost every four-wheeled bin. Tap any one for the full specification.</p>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {CASTORS.map((castor, i) => <CastorCard castor={castor} loading={i < 3 ? "eager" : "lazy"} />)}
+    </div>
+  </section>
+
+  <section id="size-guide" class="wrap scroll-mt-20 pt-20" aria-labelledby="size-heading">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow text-brand-600">Size guide</p>
+        <h2 id="size-heading" class="display mt-3 text-3xl sm:text-4xl">Which castor fits my bin?</h2>
+        <p class="mt-3 text-lg">Match the castor to your bin's capacity. The litre size is usually moulded or printed on the bin body or lid.</p>
+        <div class="mt-6 overflow-hidden rounded-xl border border-stone-200">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-stone-50 text-ink">
+              <tr><th scope="col" class="px-4 py-3 font-semibold">Bin size</th><th scope="col" class="px-4 py-3 font-semibold">Castor</th></tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100">
+              {
+                sizeGuide.map((row) => (
+                  <tr>
+                    <th scope="row" class="px-4 py-3 font-medium text-ink">{row.bin}</th>
+                    <td class="px-4 py-3">
+                      <span class="font-semibold text-ink">{row.castor}</span>
+                      {row.note && <span class="mt-1 block text-stone-500">{row.note}</span>}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-sm text-stone-500">
+          Guides by bin size:
+          {BINS.map((bin, i) => (
+            <>
+              {i > 0 && " · "}
+              <a href={binHref(bin)} class="font-semibold text-brand-600 hover:underline">{bin.litres} litre</a>
+            </>
+          ))}.
+          Two-wheeled bins (120–360 litres) use wheels on an axle, not castors. You'll find those at
+          <a href="https://skipbits.co.uk/collections/castors-wheels/" class="font-semibold text-brand-600 hover:underline">Skip Bits</a>.
+        </p>
+      </div>
+
+      <div>
+        <p class="eyebrow text-brand-600">Compare</p>
+        <h2 class="display mt-3 text-3xl sm:text-4xl">160mm or 200mm?</h2>
+        <p class="mt-3 text-lg">Same fitting, different wheel. The 200mm rolls more easily over kerbs and rough ground with a heavy load.</p>
+        <div class="mt-6 overflow-hidden rounded-xl border border-stone-200">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-ink text-white">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-semibold"><span class="sr-only">Specification</span></th>
+                <th scope="col" class="px-4 py-3 font-semibold">160mm</th>
+                <th scope="col" class="px-4 py-3 font-semibold">200mm</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100">
+              {
+                compare.map(([label, a, b]) => (
+                  <tr>
+                    <th scope="row" class="px-4 py-3 font-medium text-stone-500">{label}</th>
+                    <td class="px-4 py-3 text-ink">{a}</td>
+                    <td class="px-4 py-3 text-ink">{b}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pt-20" aria-labelledby="brakes-heading">
+    <div class="grid items-center gap-10 rounded-2xl bg-stone-50 p-8 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
+      <div>
+        <p class="eyebrow text-brand-600">Braked or non-brake</p>
+        <h2 id="brakes-heading" class="display mt-3 text-3xl">Two of each, usually</h2>
+      </div>
+      <div class="space-y-4 text-lg">
+        <p>
+          Most four-wheeled bins have brakes on two of their four castors, so a full bin can be held still while it's loaded,
+          parked on a slope or waiting at the kerb.
+        </p>
+        <p>
+          When one wears out, replace like for like: a braked castor where there was a brake, a non-brake castor elsewhere. Both
+          versions share the same top plate and wheel, so they match on the bin.
+        </p>
+        <p>
+          <a href="/how-to-replace-a-wheelie-bin-castor/" class="font-semibold text-brand-600 hover:underline">How to replace a wheelie bin castor, step by step</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pt-20" aria-labelledby="order-heading">
+    <h2 id="order-heading" class="display text-3xl sm:text-4xl">How ordering works</h2>
+    <ol class="mt-6 grid gap-4 md:grid-cols-3">
+      {
+        steps.map((step, i) => (
+          <li class="rounded-xl border border-stone-200 p-6">
+            <div class="flex items-center gap-3">
+              <span class="flex size-10 items-center justify-center rounded-full bg-ink text-white">
+                <Icon name={step.icon} class="size-5" />
+              </span>
+              <span class="eyebrow text-stone-500">Step {i + 1}</span>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-ink">{step.title}</h3>
+            <p class="mt-1 text-stone-600">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="faq" class="wrap scroll-mt-20 pt-20" aria-labelledby="faq-heading">
+    <p class="eyebrow text-brand-600">Questions</p>
+    <h2 id="faq-heading" class="display mt-3 text-3xl sm:text-4xl">Castor FAQs</h2>
+    <div class="mt-6 divide-y divide-stone-200 rounded-xl border border-stone-200">
+      {
+        faqs.map((faq) => (
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
+              {faq.q}
+              <Icon name="lucide:plus" class="size-5 shrink-0 text-brand-600 transition group-open:rotate-45" />
+            </summary>
+            <p class="mt-3 max-w-3xl text-stone-600">
+              {faq.a.includes("Skip Bits") ? (
+                <>
+                  {faq.a.replace("Our sister site Skip Bits stocks wheelie bin wheels, nose wheels and axles.", "")}
+                  Our sister site <a href="https://skipbits.co.uk/collections/castors-wheels/" class="font-semibold text-brand-600 hover:underline">Skip Bits</a> stocks wheelie bin wheels, nose wheels and axles.
+                </>
+              ) : (
+                faq.a
+              )}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <ContactBand />
+</BaseLayout>

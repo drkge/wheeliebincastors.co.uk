@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Archivo variable (weight and width axes), self-hosted. Display type uses
+   the same family at a wider stretch, so there's only one font file. */
+@import "@fontsource-variable/archivo/standard.css";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Burnt orange for buttons, links and small text on white (600 is 5.2:1
+     with white text); 500 for decoration and large type. */
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-500: #f97316;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #9a3412;
+
+  /* Safety orange: fills, highlights and badges, always with navy text. */
+  --color-sun-100: #fff1e3;
+  --color-sun-300: #fdba74;
+  --color-sun-400: #fb923c;
+  --color-sun-500: #f97316;
+
+  /* Cool steel greys in place of Tailwind's warm stone, to suit the navy. */
+  --color-stone-50: #f6f8fa;
+  --color-stone-100: #eef2f6;
+  --color-stone-200: #dde4ec;
+  --color-stone-300: #c3cdd8;
+  --color-stone-400: #8d9aab;
+  --color-stone-500: #627083;
+  --color-stone-600: #48566a;
+  --color-stone-700: #334155;
+  --color-stone-800: #1f2b3a;
+  --color-stone-900: #121c28;
+
+  /* Deep navy for text, the header mark and dark sections. */
+  --color-ink: #0c1d2e;
+}
+
+/* Cross-document view transitions, no JS. */
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-stone-700 antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-balance text-ink;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+  /* Anchor targets shouldn't hide under the sticky header. */
+  [id] {
+    scroll-margin-top: 7rem;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-8;
+}
+
+@utility display {
+  @apply font-display font-extrabold tracking-tight;
+  font-stretch: 112%;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.16em] uppercase;
+}
+
+/* A yellow marker stroke behind a word, echoing the logo. */
+@utility highlight {
+  background-image: linear-gradient(transparent 58%, var(--color-sun-400) 58%, var(--color-sun-400) 92%, transparent 92%);
+  padding-inline: 0.08em;
+  box-decoration-break: clone;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-base font-semibold whitespace-nowrap transition-colors duration-150;
+  }
+  .btn-sm {
+    @apply gap-1.5 px-3.5 py-2 text-sm;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-sun {
+    @apply bg-sun-400 text-ink hover:bg-sun-500;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-stone-800;
+  }
+  .btn-outline {
+    @apply border border-stone-300 bg-white text-ink hover:border-ink;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-ink focus:shadow-lg;
+  }
+
+  .code {
+    @apply font-mono text-xs font-medium tracking-wide text-stone-500;
+  }
+}

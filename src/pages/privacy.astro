@@ -1,0 +1,26 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { BUSINESS, MAILTO_HREF } from "@/consts";
+---
+
+<BaseLayout title="Privacy Notice" description="How Wheelie Bin Castors, run by Caledonia Containers Limited, handles your information: phone and email enquiries only, with no forms or tracking cookies.">
+  <div class="wrap max-w-3xl py-14">
+    <h1 class="display text-4xl">Privacy</h1>
+    <div class="mt-8 space-y-5 text-[1.0625rem] leading-relaxed">
+      <p>
+        {BUSINESS.name} is run by {BUSINESS.legalName} (company no. {BUSINESS.companyNumber}), {BUSINESS.addressLines.slice(1).join(", ")}.
+      </p>
+      <h2 class="text-xl font-semibold text-ink">What we collect</h2>
+      <p>
+        This site has no forms, accounts or tracking cookies. When you call or email us, we use your name, contact details and
+        order details only to answer your enquiry, supply your castors and keep the records the law requires.
+      </p>
+      <h2 class="text-xl font-semibold text-ink">Your rights</h2>
+      <p>
+        You can ask to see, correct or delete the information we hold about you by emailing
+        <a href={MAILTO_HREF} class="font-semibold text-brand-600 hover:underline">{BUSINESS.email}</a>. You can also complain to
+        the Information Commissioner's Office at ico.org.uk.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

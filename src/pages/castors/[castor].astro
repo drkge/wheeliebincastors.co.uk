@@ -1,0 +1,138 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getImage } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProductImage from "@/components/ProductImage.astro";
+import CastorCard from "@/components/CastorCard.astro";
+import ContactBand from "@/components/ContactBand.astro";
+import { CASTORS, castorHref, type Castor } from "@/data/castors";
+import { enquiryMailto } from "@/lib/enquiry";
+import { BINS, binHref } from "@/data/bins";
+import { BUSINESS, SITE_URL, TEL_HREF } from "@/consts";
+
+export const getStaticPaths = (() => CASTORS.map((castor) => ({ params: { castor: castor.id }, props: { castor } }))) satisfies GetStaticPaths;
+
+interface Props {
+  castor: Castor;
+}
+const { castor } = Astro.props;
+
+// The same size first (its braked or non-brake twin), then the rest.
+const others = CASTORS.filter((other) => other.id !== castor.id).sort(
+  (a, b) => Number(b.size === castor.size) - Number(a.size === castor.size),
+);
+const related = others.slice(0, 3);
+const suits = BINS.filter((bin) => bin.castor === castor.size);
+
+const socialImage = castor.image ? (await getImage({ src: castor.image, format: "png" })).src : undefined;
+
+// No Product schema: Google requires offers, reviews or a rating, and prices are given on request.
+const breadcrumb = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Castors", item: `${SITE_URL}/#castors` },
+    { "@type": "ListItem", position: 3, name: castor.name, item: new URL(castorHref(castor), SITE_URL).href },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${castor.name} (${castor.code})`}
+  description={`${castor.summary} Part code ${castor.code}. Call or email for a price.`}
+  image={socialImage}
+  schema={[breadcrumb]}
+>
+  <div class="wrap pt-8">
+    <nav aria-label="Breadcrumb" class="text-sm text-stone-500">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="hover:text-ink">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/#castors" class="hover:text-ink">Castors</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink">{castor.name}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="wrap mt-8 grid gap-10 lg:grid-cols-[minmax(0,28rem)_1fr] lg:gap-16">
+    <div class="mx-auto w-full max-w-md lg:max-w-none">
+      <ProductImage
+        image={castor.image}
+        alt={castor.name}
+        sizes="(min-width: 1024px) 448px, 90vw"
+        loading="eager"
+        class="rounded-2xl border border-stone-200"
+      />
+    </div>
+
+    <div>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="rounded-full bg-ink px-2.5 py-1 text-white">{castor.size}mm</span>
+        <span class:list={["rounded-full px-2.5 py-1", castor.brake ? "bg-brand-100 text-brand-700" : "bg-stone-100 text-stone-600"]}>
+          {castor.brake ? "Braked" : "Non-brake"}
+        </span>
+        {castor.towing && <span class="rounded-full bg-sun-100 px-2.5 py-1 text-ink">Towing</span>}
+      </div>
+      <h1 class="display mt-4 text-3xl leading-tight sm:text-4xl">{castor.name}</h1>
+      <p class="code mt-2 text-sm">Part code {castor.code}</p>
+      <p class="mt-4 text-lg">{castor.summary}</p>
+      {
+        suits.length > 0 && (
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+            <span class="font-semibold text-ink">Fits</span>
+            {suits.map((bin) => (
+              <a href={binHref(bin)} class="rounded-full bg-sun-100 px-3 py-1 font-medium text-ink hover:bg-sun-300">
+                {bin.litres} litre bins
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      <div class="mt-6 overflow-hidden rounded-xl border border-stone-200">
+        <table class="w-full text-left text-sm">
+          <tbody class="divide-y divide-stone-100">
+            <tr><th scope="row" class="w-2/5 bg-stone-50 px-4 py-2.5 font-medium text-stone-500">Suits bins of</th><td class="px-4 py-2.5 text-ink">{castor.bins}</td></tr>
+            {
+              castor.specs.map(([label, value]) => (
+                <tr>
+                  <th scope="row" class="w-2/5 bg-stone-50 px-4 py-2.5 font-medium text-stone-500">{label}</th>
+                  <td class="px-4 py-2.5 text-ink">{value}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 rounded-2xl bg-stone-50 p-6">
+        <p class="font-semibold text-ink">Get in touch for pricing and availability</p>
+        <p class="mt-1 text-sm text-stone-600">Phone is quickest. Quote the part code and the quantity you need.</p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href={TEL_HREF} class="btn btn-primary"><Icon name="lucide:phone" class="size-5" /> Call {BUSINESS.telephoneDisplay}</a>
+          <a href={enquiryMailto(castor)} class="btn btn-outline"><Icon name="lucide:mail" class="size-5" /> Email for a price</a>
+        </div>
+      </div>
+
+      <div class="mt-8 max-w-prose space-y-4 text-[1.0625rem] leading-relaxed">
+        {castor.description.map((paragraph) => <p>{paragraph}</p>)}
+        <p>
+          Not sure it's the right one? See the <a href="/#size-guide" class="font-semibold text-brand-600 hover:underline">size guide</a> or call
+          us with your bin size. Fitting it yourself? Here's
+          <a href="/how-to-replace-a-wheelie-bin-castor/" class="font-semibold text-brand-600 hover:underline">how to replace a wheelie bin castor</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap mt-20" aria-labelledby="related">
+    <h2 id="related" class="display text-2xl sm:text-3xl">Other castors</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {related.map((other) => <CastorCard castor={other} />)}
+    </div>
+  </section>
+
+  <ContactBand />
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+// The site name as a wordmark. No graphic mark.
+interface Props {
+  tone?: "dark" | "light";
+}
+const { tone = "dark" } = Astro.props;
+---
+
+<span class:list={["display text-lg leading-none", tone === "light" ? "text-white" : "text-ink"]}>
+  Wheelie Bin <span class:list={[tone === "light" ? "text-sun-400" : "text-brand-600"]}>Castors</span>
+</span>

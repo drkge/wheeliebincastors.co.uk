@@ -1,0 +1,21 @@
+---
+import { Icon } from "astro-icon/components";
+import { enquiryMailto } from "@/lib/enquiry";
+import { BUSINESS, TEL_HREF } from "@/consts";
+---
+
+<section id="contact" class="wrap scroll-mt-20 pt-20" aria-labelledby="contact-heading">
+  <div class="grid items-center gap-8 rounded-2xl bg-sun-400 p-8 sm:p-10 lg:grid-cols-[1.4fr_1fr]">
+    <div>
+      <h2 id="contact-heading" class="display text-3xl text-ink sm:text-4xl">Ask for a price</h2>
+      <p class="mt-3 max-w-xl text-lg text-ink/80">
+        Call or email with the part code and how many castors you need. We'll confirm the price, availability and delivery.
+      </p>
+      <p class="mt-4 text-sm text-ink/70">{BUSINESS.addressLines.join(", ")}</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <a href={TEL_HREF} class="btn btn-dark"><Icon name="lucide:phone" class="size-5" /> {BUSINESS.telephoneDisplay}</a>
+      <a href={enquiryMailto()} class="btn btn-outline"><Icon name="lucide:mail" class="size-5" /> {BUSINESS.email}</a>
+    </div>
+  </div>
+</section>

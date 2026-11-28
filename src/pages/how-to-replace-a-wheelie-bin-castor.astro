@@ -1,0 +1,115 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ContactBand from "@/components/ContactBand.astro";
+import { BINS, binHref } from "@/data/bins";
+import { SITE_URL } from "@/consts";
+
+const url = `${SITE_URL}/how-to-replace-a-wheelie-bin-castor/`;
+
+const steps = [
+  {
+    title: "Empty the bin and park it on flat ground",
+    text: "A full four-wheeled bin can weigh several hundred kilograms. Empty it, put it on level, solid ground, and apply the brakes on the castors that still work.",
+  },
+  {
+    title: "Check the castor you're replacing",
+    text: "Note the wheel size (160mm or 200mm), whether it has a brake, and the size of the top plate. Ours have a 135 × 110 mm plate. Order a matching castor so the bin sits level.",
+  },
+  {
+    title: "Raise and support the corner",
+    text: "Lift the corner with the worn castor just clear of the ground and support it securely, for example on timber blocks. On large bins, work in pairs. Never work under a bin that's only held by hand.",
+  },
+  {
+    title: "Undo the old castor",
+    text: "Remove the nuts and bolts holding the top plate to the base of the bin. Old fixings are often rusted: soak them in penetrating oil first, and cut them off if they won't turn.",
+  },
+  {
+    title: "Fit the new castor",
+    text: "Position the new castor's top plate over the same holes and fit new nuts and bolts. Tighten them evenly. Put braked castors where the brakes were, usually on two of the four corners.",
+  },
+  {
+    title: "Lower the bin and test it",
+    text: "Take the supports away, lower the bin, then check the new castor swivels freely and, if it's braked, that the brake holds the bin still.",
+  },
+];
+
+const schema = [
+  {
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name: "How to replace a wheelie bin castor",
+    description: "Replace a worn castor on a four-wheeled wheelie bin or trade waste container in six steps.",
+    supply: [{ "@type": "HowToSupply", name: "Replacement castor (160mm or 200mm)" }, { "@type": "HowToSupply", name: "Nuts and bolts" }],
+    tool: [{ "@type": "HowToTool", name: "Spanners or socket set" }, { "@type": "HowToTool", name: "Timber blocks or a support stand" }],
+    step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.title, text: step.text })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "How to replace a wheelie bin castor", item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="How to Replace a Wheelie Bin Castor"
+  description="Replace a worn castor on a four-wheeled wheelie bin in six steps: check the size, support the bin, swap the castor and test the brake."
+  schema={schema}
+>
+  <article class="wrap max-w-3xl py-12 lg:py-16">
+    <nav aria-label="Breadcrumb" class="text-sm text-stone-500">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="hover:text-ink">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink">Replacing a castor</li>
+      </ol>
+    </nav>
+    <h1 class="display mt-6 text-4xl leading-[1.05] sm:text-5xl">How to replace a wheelie bin castor</h1>
+    <p class="mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-6 text-lg">
+      <strong class="text-ink">To replace a castor on a four-wheeled wheelie bin,</strong> empty the bin, support the corner
+      clear of the ground, unbolt the old castor's top plate, and bolt a matching castor into the same holes. You'll need the
+      right size castor (160mm for 400–820 litre bins, 200mm for 820–1280 litre bins), new nuts and bolts, spanners, and
+      blocks to support the bin.
+    </p>
+
+    <ol class="mt-10 space-y-6">
+      {
+        steps.map((step, i) => (
+          <li class="flex gap-5">
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink font-bold text-white">{i + 1}</span>
+            <div>
+              <h2 class="text-xl font-semibold text-ink">{step.title}</h2>
+              <p class="mt-1.5 text-stone-600">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-12 rounded-2xl border-l-4 border-sun-400 bg-sun-100 p-6">
+      <h2 class="flex items-center gap-2 font-semibold text-ink"><Icon name="lucide:triangle-alert" class="size-5 text-brand-600" /> Safety first</h2>
+      <p class="mt-2 text-stone-700">
+        Wear gloves, keep feet clear of the raised bin, and don't tip a bin that still has waste in it. If the base of the bin
+        is cracked or rusted through around the castor, the bin itself may need repairing first.
+      </p>
+    </div>
+
+    <h2 class="mt-12 text-xl font-semibold text-ink">Find the right castor for your bin</h2>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      {
+        BINS.map((bin) => (
+          <li>
+            <a href={binHref(bin)} class="inline-block rounded-full border border-stone-200 px-3 py-1.5 text-sm font-medium text-ink hover:border-ink">
+              {bin.litres} litre bin castors
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+
+  <ContactBand />
+</BaseLayout>

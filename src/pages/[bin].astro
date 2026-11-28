@@ -1,0 +1,172 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CastorCard from "@/components/CastorCard.astro";
+import ContactBand from "@/components/ContactBand.astro";
+import { BINS, binHref, castorLoad, type Bin } from "@/data/bins";
+import { CASTORS } from "@/data/castors";
+import { SITE_URL, TEL_HREF, BUSINESS } from "@/consts";
+
+export const getStaticPaths = (() =>
+  BINS.map((bin) => ({ params: { bin: `${bin.litres}-litre-bin-castors` }, props: { bin } }))) satisfies GetStaticPaths;
+
+interface Props {
+  bin: Bin;
+}
+const { bin } = Astro.props;
+
+const load = castorLoad(bin.castor);
+const setLoad = load * 4;
+const fits = CASTORS.filter((castor) => castor.size === bin.castor && !castor.towing);
+const towing = CASTORS.filter((castor) => castor.size === bin.castor && castor.towing);
+const others = BINS.filter((other) => other.litres !== bin.litres);
+const url = new URL(binHref(bin), SITE_URL).href;
+
+const faqs = [
+  {
+    q: `What size castors does a ${bin.litres} litre bin take?`,
+    a: `A four-wheeled ${bin.litres} litre bin normally takes ${bin.castor}mm swivel castors with a 135 × 110 mm top plate. Check one of your existing castors before ordering: if the wheel and plate match, ours will bolt straight on.`,
+  },
+  {
+    q: `How many castors does a ${bin.litres} litre bin need?`,
+    a: `Four: usually two braked and two non-brake, so the bin can be held still while it's filled or emptied.`,
+  },
+  {
+    q: `Are ${bin.castor}mm castors strong enough for a full ${bin.litres} litre bin?`,
+    a: `Yes. A full ${bin.litres} litre bin is typically rated to carry up to ${bin.maxLoad} kg. Each ${bin.castor}mm castor is rated to ${load} kg, so a set of four is rated to ${setLoad} kg between them.`,
+  },
+];
+
+const schema = [
+  {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: `${bin.litres} litre bin castors`,
+    about: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "en-GB",
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Size guide", item: `${SITE_URL}/#size-guide` },
+      { "@type": "ListItem", position: 3, name: `${bin.litres} litre bin castors`, item: url },
+    ],
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
+  },
+];
+---
+
+<BaseLayout
+  title={`${bin.litres} Litre Bin Castors, ${bin.castor}mm Braked & Non-Brake`}
+  description={`Replacement castors for ${bin.litres} litre four-wheeled wheelie bins: ${bin.castor}mm swivel castors, braked and non-brake, ${load} kg each, 135 × 110 mm top plate. Call for a price.`}
+  schema={schema}
+>
+  <section class="border-b border-stone-200 bg-linear-to-br from-sun-100 via-white to-white">
+    <div class="wrap py-12 lg:py-16">
+      <nav aria-label="Breadcrumb" class="text-sm text-stone-500">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/#size-guide" class="hover:text-ink">Size guide</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink">{bin.litres} litre bins</li>
+        </ol>
+      </nav>
+      <h1 class="display mt-6 text-4xl leading-[1.05] sm:text-5xl">
+        {bin.litres} litre <span class="highlight">bin castors</span>
+      </h1>
+      <div class="mt-6 max-w-3xl rounded-2xl border border-stone-200 bg-white p-6 text-lg">
+        <p>
+          <strong class="text-ink">A {bin.litres} litre four-wheeled wheelie bin takes {bin.castor}mm swivel castors</strong> with a
+          135 × 110 mm top plate, usually two braked and two non-brake. Each is rated to {load} kg, so a set of four carries
+          {setLoad} kg, well over the {bin.maxLoad} kg a full {bin.litres} litre bin is typically rated for.
+        </p>
+        {bin.note && <p class="mt-3 text-base text-stone-600">{bin.note}</p>}
+      </div>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href={TEL_HREF} class="btn btn-primary"><Icon name="lucide:phone" class="size-5" /> Call {BUSINESS.telephoneDisplay}</a>
+        <a href="#fits" class="btn btn-outline">See the castors <Icon name="lucide:arrow-down" class="size-5" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="fits" class="wrap scroll-mt-20 pt-14" aria-labelledby="fits-heading">
+    <h2 id="fits-heading" class="display text-3xl">Castors that fit a {bin.litres} litre bin</h2>
+    <p class="mt-3 max-w-2xl text-lg">
+      {bin.litres} litre bins are used by {bin.uses}. Fit braked castors where the old ones had brakes, and non-brake
+      castors on the other corners.
+    </p>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {[...fits, ...towing].map((castor) => <CastorCard castor={castor} />)}
+    </div>
+  </section>
+
+  <section class="wrap pt-16" aria-labelledby="facts-heading">
+    <h2 id="facts-heading" class="display text-3xl">{bin.litres} litre bin castor facts</h2>
+    <div class="mt-6 overflow-hidden rounded-xl border border-stone-200">
+      <table class="w-full text-left text-sm">
+        <tbody class="divide-y divide-stone-100">
+          {
+            [
+              ["Bin", `${bin.litres} litre, four-wheeled`],
+              ["Castor size", `${bin.castor}mm swivel`],
+              ["Top plate", "135 × 110 mm"],
+              ["Castors per bin", "4 (usually 2 braked, 2 non-brake)"],
+              ["Rated load per castor", `${load} kg`],
+              ["Rated load, set of four", `${setLoad} kg`],
+              ["Typical full bin rating", `up to ${bin.maxLoad} kg`],
+            ].map(([label, value]) => (
+              <tr>
+                <th scope="row" class="w-2/5 bg-stone-50 px-4 py-2.5 font-medium text-stone-500">{label}</th>
+                <td class="px-4 py-2.5 text-ink">{value}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-stone-600">
+      Replacing them yourself? Follow our <a href="/how-to-replace-a-wheelie-bin-castor/" class="font-semibold text-brand-600 hover:underline">step-by-step guide to replacing a wheelie bin castor</a>.
+    </p>
+  </section>
+
+  <section class="wrap pt-16" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="display text-3xl">Questions about {bin.litres} litre bin castors</h2>
+    <div class="mt-6 divide-y divide-stone-200 rounded-xl border border-stone-200">
+      {
+        faqs.map((faq, i) => (
+          <details class="group p-5" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
+              {faq.q}
+              <Icon name="lucide:plus" class="size-5 shrink-0 text-brand-600 transition group-open:rotate-45" />
+            </summary>
+            <p class="mt-3 max-w-3xl text-stone-600">{faq.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap pt-16" aria-labelledby="other-heading">
+    <h2 id="other-heading" class="text-lg font-semibold text-ink">Castors for other bin sizes</h2>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      {
+        others.map((other) => (
+          <li>
+            <a href={binHref(other)} class="inline-block rounded-full border border-stone-200 px-3 py-1.5 text-sm font-medium text-ink hover:border-ink">
+              {other.litres} litre bin castors
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <ContactBand />
+</BaseLayout>
