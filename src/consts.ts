@@ -19,11 +19,11 @@ export const OG_IMAGE = {
 export const BUSINESS = {
   name: "Wheelie Bin Castors",
   legalName: "Caledonia Containers Limited",
-  email: "skipbits@outlook.com",
+  email: "dustybinsuk@outlook.com",
   /** As a UK visitor would read it. */
-  telephoneDisplay: "07981 883340",
+  telephoneDisplay: "07949 228123",
   /** E.164, for tel: links and structured data. */
-  telephoneIntl: "+447981883340",
+  telephoneIntl: "+447949228123",
   address: {
     street: "3 Irvine Road, Lugton Bridge",
     locality: "Lugton",
