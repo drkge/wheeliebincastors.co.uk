@@ -12,8 +12,9 @@ const { castor, loading = "lazy" } = Astro.props;
 ---
 
 <article class="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-ink">
-  <a href={castorHref(castor)} class="block border-b border-stone-100">
+  <a href={castorHref(castor)} class="relative block border-b border-stone-100">
     <ProductImage image={castor.image} alt={castor.name} sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw" loading={loading} />
+    {castor.illustrative && <span class="absolute bottom-2 right-2 rounded bg-white/90 px-2 py-0.5 text-xs text-stone-500">Illustrative image</span>}
   </a>
   <div class="flex flex-1 flex-col p-5">
     <div class="flex flex-wrap gap-2 text-xs font-semibold">

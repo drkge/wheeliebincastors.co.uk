@@ -4,6 +4,8 @@
 import type { ImageMetadata } from "astro";
 import swivel from "@/assets/castors/swivel-castor.jpg";
 import swivelBrake from "@/assets/castors/swivel-castor-brake.jpg";
+import towing from "@/assets/castors/towing-castor.jpg";
+import towingBrake from "@/assets/castors/towing-castor-brake.jpg";
 
 export type Castor = {
   /** Page URL: /castors/<id>/. Don't change once live. */
@@ -18,6 +20,8 @@ export type Castor = {
   /** Bin sizes it suits, in litres, for the size guide. */
   bins: string;
   image?: ImageMetadata;
+  /** True when the photo is a similar castor, not this exact part; shows an "Illustrative image" caption. */
+  illustrative?: boolean;
   /** Spec rows shown on the product page. Leave out anything not confirmed. */
   specs: [string, string][];
   description: string[];
@@ -104,6 +108,8 @@ export const CASTORS: Castor[] = [
     brake: false,
     towing: true,
     bins: "Large four-wheeled bins",
+    image: towing,
+    illustrative: true,
     specs: [["Wheel diameter", "200 mm"], ["Brake", "No"]],
     description: [
       "A 200mm towing castor for four-wheeled bins that are moved in tow rather than by hand.",
@@ -119,6 +125,8 @@ export const CASTORS: Castor[] = [
     brake: true,
     towing: true,
     bins: "Large four-wheeled bins",
+    image: towingBrake,
+    illustrative: true,
     specs: [["Wheel diameter", "200 mm"], ["Brake", "Yes"]],
     description: [
       "A braked 200mm towing castor for four-wheeled bins that are moved in tow.",
