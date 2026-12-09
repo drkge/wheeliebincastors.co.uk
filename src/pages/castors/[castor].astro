@@ -25,7 +25,7 @@ const others = CASTORS.filter((other) => other.id !== castor.id).sort(
 const related = others.slice(0, 3);
 const suits = BINS.filter((bin) => bin.castor === castor.size);
 
-const socialImage = castor.image ? (await getImage({ src: castor.image, format: "png" })).src : undefined;
+const socialImage = castor.image ? (await getImage({ src: castor.image, format: "jpg", background: "#ffffff", quality: 80, width: Math.min(1200, castor.image.width) })).src : undefined;
 
 // No Product schema: Google requires offers, reviews or a rating, and prices are given on request.
 const breadcrumb = {
