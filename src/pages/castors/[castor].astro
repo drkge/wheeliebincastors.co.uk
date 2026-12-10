@@ -1,6 +1,6 @@
 ---
+import { SHARE_IMAGE } from "@/lib/share-image";
 import type { GetStaticPaths } from "astro";
-import { getImage } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ProductImage from "@/components/ProductImage.astro";
@@ -25,7 +25,8 @@ const others = CASTORS.filter((other) => other.id !== castor.id).sort(
 const related = others.slice(0, 3);
 const suits = BINS.filter((bin) => bin.castor === castor.size);
 
-const socialImage = castor.image ? (await getImage({ src: castor.image, format: "jpg", background: "#ffffff", quality: 80, width: Math.min(1200, castor.image.width) })).src : undefined;
+// A 1200 x 630 card with the photo on white, built by src/pages/og/.
+const socialImage = castor.image ? `/og/${castor.id}.jpg` : undefined;
 
 // No Product schema: Google requires offers, reviews or a rating, and prices are given on request.
 const breadcrumb = {
@@ -43,6 +44,7 @@ const breadcrumb = {
   description={`${castor.summary} Part code ${castor.code}. Call or email for a price.`}
   image={socialImage}
   imageAlt={castor.name}
+  imageSize={socialImage ? SHARE_IMAGE : undefined}
   schema={[breadcrumb]}
 >
   <div class="wrap pt-8">
