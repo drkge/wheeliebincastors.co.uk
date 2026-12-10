@@ -1,6 +1,7 @@
 {
   "name": "Wheelie Bin Castors",
   "short_name": "Bin Castors",
+  "start_url": "/",
   "icons": [
     {
       "src": "/favicon/android-chrome-192x192.png",
